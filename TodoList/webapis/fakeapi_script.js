@@ -4,7 +4,9 @@ async function getElectronicProducts(url){
     try{
         let response = await fetch(url)
         let data = await response.json();
-        displayProducts(data);
+        localStorage.setItem("data", JSON.stringify(data))
+        const savedData = JSON.parse(localStorage.getItem("data"));
+        displayProducts(savedData );
         console.log(data)
     }catch(error){
         console.log(error);
@@ -22,7 +24,7 @@ function displayProducts(products){
                 <h3>${category}</h3>
                 <h4>${title}</h4>
                 <p> ${description}</p>
-                <p> Rating: ${rating[0]}</p>
+                <p> Rating: ${rating.rate}</p>
                 <h4>Price: &dollar; ${price}</h4>
             </div>
         `
