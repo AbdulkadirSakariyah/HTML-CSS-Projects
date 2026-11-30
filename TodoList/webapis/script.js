@@ -1,8 +1,8 @@
 const PRODUCTS_URL = "https://dummyjson.com/products";
 
-setTimeout(() => {
-    console.log("Two seconds...");
-}, 2000)
+// setTimeout(() => {
+//     console.log("Two seconds...");
+// }, 2000)
 
 // function getProducts(url){
 //     fetch(url)
@@ -27,9 +27,11 @@ setTimeout(() => {
 
 async function getProducts(url){
     try{
-        await fetch(url)
+        let response = await fetch(url)
+        let data = await response.json();
+        console.log(data);
     }catch(error){
-
+        console.log(error);
     }
 }
 getProducts(PRODUCTS_URL);
