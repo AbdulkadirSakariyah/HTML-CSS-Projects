@@ -5,8 +5,6 @@ async function getElectronicProducts(url){
         let response = await fetch(url)
         let data = await response.json();
         localStorage.setItem("data", JSON.stringify(data))
-        const savedData = JSON.parse(localStorage.getItem("data"));
-        displayProducts(savedData );
         console.log(data)
     }catch(error){
         console.log(error);
@@ -15,8 +13,10 @@ async function getElectronicProducts(url){
 const mainContainer = document.querySelector(".mainContainer");
 getElectronicProducts(PRODUCTS_URL);
 
-function displayProducts(products){
-     products.forEach((product) => {
+function displayProducts(){
+        const savedData = JSON.parse(localStorage.getItem("data"));
+        console.log(savedData)
+        savedData.forEach((product) => {
         const {description, price, title, category, image, rating} = product;
         mainContainer.innerHTML += `
             <div class="product">
@@ -26,8 +26,11 @@ function displayProducts(products){
                 <p> ${description}</p>
                 <p> Rating: ${rating.rate}</p>
                 <h4>Price: &dollar; ${price}</h4>
+                <h4>Price: &#8358; ${price * 1350}</h4>
             </div>
         `
     }) 
     mainContainer.classList.add(".mainContainer")
 }
+
+displayProducts();
