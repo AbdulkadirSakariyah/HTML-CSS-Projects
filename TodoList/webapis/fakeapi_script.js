@@ -1,6 +1,6 @@
 const PRODUCTS_URL = "https://fakestoreapi.com/products";
 
-async function getElectronicProducts(url){
+async function getProducts(url){
     try{
         let response = await fetch(url)
         let data = await response.json();
@@ -11,7 +11,7 @@ async function getElectronicProducts(url){
     }
 }
 const mainContainer = document.querySelector(".mainContainer");
-getElectronicProducts(PRODUCTS_URL);
+getProducts(PRODUCTS_URL);
 
 function displayProducts(){
         const savedData = JSON.parse(localStorage.getItem("data"));
@@ -33,4 +33,4 @@ function displayProducts(){
     mainContainer.classList.add(".mainContainer")
 }
 
-displayProducts();
+displayProducts()
