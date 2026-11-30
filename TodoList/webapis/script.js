@@ -46,7 +46,8 @@ function displayProducts(products){
             <div class="product">
                 <img src = "${images[0]}" alt = "">
                 <p> ${description}</p>
-                <h4>&#8358; ${price}</h4>
+                <h4>Dollar: &dollar; ${price}</h4>
+                <h4>Naira: &#8358;${price * 1350}</h4>
             </div>
         `
     })  
