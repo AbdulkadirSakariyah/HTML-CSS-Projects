@@ -50,5 +50,6 @@ function displayProducts(products){
                 <h4>Naira: &#8358;${price * 1350}</h4>
             </div>
         `
-    })  
+    }) 
+    mainContainer.classList.add(".mainContainer")
 }
