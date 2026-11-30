@@ -4,7 +4,11 @@
     padding: 0;
 }
 .product {
-    width: 350px;
+    width: 280px;
+}
+.product img {
+    width: inherit;
+
 }
 
 .mainContainer {

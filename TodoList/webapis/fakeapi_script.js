@@ -1,4 +1,4 @@
-const PRODUCTS_URL = "https://fakestoreapi.com/products/category/electronics";
+const PRODUCTS_URL = "https://fakestoreapi.com/products";
 
 async function getElectronicProducts(url){
     try{
@@ -15,12 +15,14 @@ getElectronicProducts(PRODUCTS_URL);
 
 function displayProducts(products){
      products.forEach((product) => {
-        const {description, price, title, category} = product;
+        const {description, price, title, category, image, rating} = product;
         mainContainer.innerHTML += `
             <div class="product">
-                <h4>${category}</h4>
+                <img src = "${image}" alt = "">
+                <h3>${category}</h3>
                 <h4>${title}</h4>
                 <p> ${description}</p>
+                <p> Rating: ${rating[0]}</p>
                 <h4>Price: &dollar; ${price}</h4>
             </div>
         `
